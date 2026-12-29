@@ -1,12 +1,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libjwt
-PKG_VERSION:=3.3.2
+PKG_VERSION:=3.8.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/benmcollins/libjwt/tar.gz/v$(PKG_VERSION)?
-PKG_HASH:=d1b16df8e7484d1856c21f770c6317cee3881c435a563160be76cf29d3142c8c
+PKG_HASH:=7af71a58aa4b3ebd487361000c80191624a07883436cb1b5f5303488f29778ec
 
 PKG_LICENSE:=MPL-2.0
 PKG_LICENSE_FILES:=LICENSE
@@ -28,7 +28,7 @@ define Package/libjwt
   TITLE:=libjwt
   URL:=https://github.com/benmcollins/libjwt
   DEPENDS:=+libopenssl +jansson
-  ABI_VERSION:=0
+  ABI_VERSION:=14
 endef
 
 define Package/libjwt/description
@@ -40,7 +40,6 @@ endef
 define Package/libjwt/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/libjwt.so* $(1)/usr/lib/
-	$(LN) libjwt.so.0 $(1)/usr/lib/libjwt.so
 endef
 
 $(eval $(call BuildPackage,libjwt))

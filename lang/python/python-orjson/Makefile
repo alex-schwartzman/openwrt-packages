@@ -1,11 +1,11 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=python-orjson
-PKG_VERSION:=3.11.8
-PKG_RELEASE:=1
+PKG_VERSION:=3.11.9
+PKG_RELEASE:=2
 
 PYPI_NAME:=orjson
-PKG_HASH:=96163d9cdc5a202703e9ad1b9ae757d5f0ca62f4fa0cc93d1f27b0e180cc404e
+PKG_HASH:=4fef17e1f8722c11587a6ef18e35902450221da0028e65dbaaa543619e68e48f
 
 PKG_MAINTAINER:=Timothy Ace <openwrt@timothyace.com>
 PKG_LICENSE:=Apache-2.0 MIT
@@ -17,6 +17,10 @@ PKG_BUILD_DEPENDS:=python-maturin/host
 include ../pypi.mk
 include $(INCLUDE_DIR)/package.mk
 include ../python3-package.mk
+include $(INCLUDE_DIR)/rust-values.mk
+
+PKG_BUILD_DEPENDS+=$(RUST_PKG_BUILD_DEPENDS)
+PKG_CONFIG_DEPENDS+=$(RUST_PKG_CONFIG_DEPENDS)
 
 define Package/python3-orjson
   SECTION:=lang
@@ -27,7 +31,7 @@ define Package/python3-orjson
   DEPENDS:= \
 	+python3-light \
 	+python3-uuid \
-	$(RUST_ARCH_DEPENDS)
+	$(RUST_PKG_DEPENDS)
 endef
 
 define Package/python3-orjson/description

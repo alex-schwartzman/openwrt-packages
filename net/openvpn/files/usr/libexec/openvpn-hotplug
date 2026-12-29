@@ -45,15 +45,13 @@ parse_cidr6() {
 
 case "$script_type" in
 	up)
+		nohostroute="$(uci_get network "$INTERFACE" nohostroute)"
 		proto_init_update "$dev" 1
 
 		[ -n "$ifconfig_local" ] && proto_add_ipv4_address "$ifconfig_local" "${ifconfig_netmask:-255.255.255.255}"
 
-		[ -n "$trusted_ip" ] && {
-			if [ -n "$route_net_gateway" -a "$route_net_gateway" != "0.0.0.0" ]; then
-				proto_add_ipv4_route "$trusted_ip" 32 "$route_net_gateway"
-			fi
-		}
+		[ -n "$trusted_ip" ] && [ "$nohostroute" != "1" ] && \
+			proto_add_host_dependency "$INTERFACE" "$trusted_ip"
 
 		[ -n "$route_vpn_gateway" ] && proto_add_ipv4_route "0.0.0.0" 0 "$route_vpn_gateway"
 
@@ -76,11 +74,8 @@ case "$script_type" in
 				proto_add_ipv6_address "$v6addr" "$v6plen"
 			fi
 
-			[ -n "$trusted_ip6" ] && {
-				if [ -n "$route_ipv6_gateway" -a "$route_ipv6_gateway" != "::" ]; then
-					proto_add_ipv6_route "$trusted_ip6" 128 "$route_ipv6_gateway"
-				fi
-			}
+			[ -n "$trusted_ip6" ] && [ "$nohostroute" != "1" ] && \
+				proto_add_host_dependency "$INTERFACE" "$trusted_ip6"
 
 			[ -n "$ifconfig_ipv6_remote" ] && proto_add_ipv6_route "::" 0 "$ifconfig_ipv6_remote"
 

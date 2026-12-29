@@ -8,11 +8,11 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=django
-PKG_VERSION:=6.0.4
+PKG_VERSION:=6.1.4
 PKG_RELEASE:=1
 
 PYPI_NAME:=django
-PKG_HASH:=8cfa2572b3f2768b2e84983cf3c4811877a01edb64e817986ec5d60751c113ac
+PKG_HASH:=15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef
 
 PKG_MAINTAINER:=Alexandru Ardelean <ardeleanalex@gmail.com>, Peter Stadler <peter.stadler@student.uibk.ac.at>
 PKG_LICENSE:=BSD-3-Clause
@@ -34,7 +34,7 @@ define Package/python3-django
 endef
 
 define Package/python3-django/description
-    The web framework for perfectionists with deadlines.
+  The web framework for perfectionists with deadlines.
 endef
 
 define Py3Package/python3-django/install

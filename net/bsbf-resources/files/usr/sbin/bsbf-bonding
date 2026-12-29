@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Chester A. Unal <chester.a.unal@arinc9.com>
 
 usage() {
-	echo "Usage: $0 --status | --enable | --disable | --uninstall"
+	echo "Usage: $0 --status | --enable | --disable"
 	exit 1
 }
 
@@ -21,9 +21,9 @@ case "$1" in
 --enable)
 	# Source /etc/bsbf/bsbf-bonding.conf. Exit if server_ipv4, server_port,
 	# or uuid is empty.
-	. /etc/bsbf/bsbf-bonding.conf
+	[ -f /etc/bsbf/bsbf-bonding.conf ] && . /etc/bsbf/bsbf-bonding.conf
 	if [ -z "$server_ipv4" ] || [ -z "$server_port" ] || [ -z "$uuid" ]; then
-		echo "server_ipv4, server_port, and uuid on /etc/bsbf/bsbf-bonding.conf must not be empty."
+		echo "server_ipv4, server_port, and uuid on /etc/bsbf/bsbf-bonding.conf must not be empty. Populate them and then run 'bsbf-bonding --enable'." >&2
 		exit 1
 	fi
 
@@ -35,9 +35,8 @@ case "$1" in
 	      -D id="$uuid" \
 	      -e '
 	  let j = json(fs.readfile(infile));
-	  j.outbounds[0].settings.address = addr;
-	  j.outbounds[0].settings.port = port;
 	  j.outbounds[0].settings.id = id;
+	  j.outbounds[1].settings.redirect = `${addr}:${port}`;
 	  fs.writefile(outfile, sprintf("%.2J\n", j));'
 
 	# Flush the MPTCP endpoint table.
@@ -51,12 +50,11 @@ case "$1" in
 	service xray restart 2>/dev/null
 
 	# (Re-)add nftables rules.
-	nft delete table bsbf_bonding 2>/dev/null
 	nft -f /usr/share/bsbf/bsbf_bonding.nft
 	;;
 --disable)
 	# Delete nftables rules.
-	nft delete table bsbf_bonding 2>/dev/null
+	nft destroy table bsbf_bonding
 
 	# Disable and stop init.d services.
 	service bsbf-bonding-nft disable
@@ -64,25 +62,6 @@ case "$1" in
 	service xray disable
 	service bsbf-mptcp stop 2>/dev/null
 	service xray stop 2>/dev/null
-
-	# Delete bsbf-mptcp files.
-	rm -f /run/bsbf-mptcp-*
-
-	# Flush the MPTCP endpoint table.
-	ip mp e f
-	;;
---uninstall)
-	# Uninstall BSBF packages.
-	apk del bsbf-bonding bsbf-client-web bsbf-mptcp bsbf-rate-limiting
-
-	# Delete nftables rules.
-	nft delete table bsbf_bonding 2>/dev/null
-
-	# Restore xray.
-	rm -f /etc/xray/config.json
-	uci set xray.enabled.enabled='0'
-	uci commit
-	service xray restart 2>/dev/null
 
 	# Delete bsbf-mptcp files.
 	rm -f /run/bsbf-mptcp-*

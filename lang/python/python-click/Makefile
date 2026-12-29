@@ -5,11 +5,11 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=python-click
-PKG_VERSION:=8.3.2
+PKG_VERSION:=8.5.1
 PKG_RELEASE:=1
 
 PYPI_NAME:=click
-PKG_HASH:=14162b8b3b3550a7d479eafa77dfd3c38d9dc8951f6f69c78913a8f9a7540fd5
+PKG_HASH:=9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4
 
 PKG_MAINTAINER:=Alexandru Ardelean <ardeleanalex@gmail.com>
 PKG_LICENSE:=BSD-3-Clause

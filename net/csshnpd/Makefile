@@ -4,12 +4,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=csshnpd
-PKG_VERSION:=1.0.18
+PKG_VERSION:=1.2.3
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-c$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://github.com/atsign-foundation/noports/releases/download/c$(PKG_VERSION)
-PKG_HASH:=9792b6efc880922d6e0020ae751789c6350e72c339fde9928b2db918adf2a559
+PKG_HASH:=853610ccb18058ab50fc7f8a8bfef22218efe2412559de3451ffbc42fc57a77b
 
 PKG_MAINTAINER:=Chris Swan <chris@atsign.com>
 PKG_LICENSE:=BSD-3-Clause
@@ -38,7 +38,7 @@ define Package/csshnpd
   SECTION:=net
   CATEGORY:=Network
   SUBMENU:=SSH
-  DEPENDS:=+libmbedtls +cJSON
+  DEPENDS:=+libcurl +libmbedtls +cJSON
   TITLE:=NoPorts Daemon
   URL:=https://noports.com
 endef
